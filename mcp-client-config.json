@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "nakchalin": {
+      "type": "streamable-http",
+      "url": "https://mcp.nakchalin.com/mcp/public"
+    }
+  }
+}
