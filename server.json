@@ -3,10 +3,10 @@
   "name": "com.nakchalin/nakchalin-mcp",
   "title": "Nakchalin — Korean Court Real-Estate Auction MCP",
   "description": "Read-only Korean court real-estate auction search, rights summary, AI pricing & resale stats.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "websiteUrl": "https://nakchalin.com/mcp",
   "repository": {
-    "url": "https://github.com/Chorolee/nakchalin-mcp",
+    "url": "https://github.com/nakchalin/nakchalin-mcp",
     "source": "github"
   },
   "remotes": [
