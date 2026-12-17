@@ -129,7 +129,7 @@ curl -sS -X POST https://mcp.nakchalin.com/mcp/public \
 | 도구 | 설명 | 주요 입력 인자 |
 |---|---|---|
 | `search_auctions` | 지역·예산·전용면적·준공연도·유찰·권리 조건·사건번호로 전국 진행 법원경매(아파트·빌라·오피스텔) 검색. 기본으로 대항력·인수보증금 부담 물건을 분리하며 최저가+확정인수금(`effective_min_krw`), AI시세·시세차, 매각기일 여유 구간, 원문 링크를 함께 반환합니다. | `query`, `sido`, `sigungu`, `dong`, `place_code`, `kinds`, `budget_min_krw`, `budget_max_krw`, `area_min_m2`, `area_max_m2`, `built_year_min`, `built_year_max`, `failed_min`, `failed_exact`, `no_burden_only`, `include_burden`, `below_ai_only`, `price_gap_min_krw`, `exclude_below_ground`, `exclude_share`, `date_from`, `date_to`, `sort`(`default`\|`soon`\|`min_bid_asc`\|`area_desc`), `page`(1~10), `limit`(1~20) |
-| `get_case_detail` | 특정 경매 물건의 감정가·최저가·확정인수금·AI시세·최근 국토부 실거래·네이버 호가 구간·권리분석·임차인 판정 요약·매각기일 이력과 **낙찰인 3대 실전 축**(수익성·낙찰가능성·매각가능성) 및 웹 입찰함 담기 링크를 조회합니다. | `lot_key`, `court_code`, `case_no`, `lot_no`, `court_hint` |
+| `get_case_detail` | 특정 경매 물건의 감정가·최저가·확정인수금·AI시세·최근 국토부 실거래·권리분석·임차인 판정 요약·매각기일 이력과 **낙찰인 3대 실전 축**(수익성·낙찰가능성·매각가능성) 및 웹 입찰함 담기 링크를 조회합니다. | `lot_key`, `court_code`, `case_no`, `lot_no`, `court_hint` |
 | `get_dong_market_stats` | 법정동·시군구·시도·전국 단위 경매 진행 수, 최근 1년 낙찰가율 중앙값·단독 낙찰 비율·빈발 유찰 회차·후일담 중앙 개월 수, 최근 2년 매매·전세·월세(연환산 포함) 중앙값과 표본 부족 여부(`thin_sample`)를 제공합니다. | `place_code`, `place_name`, `kind_bundle`(`아파트`\|`빌라`\|`오피스텔`) |
 | `get_aftermath_resales` | 경매 낙찰 뒤 실제 국토교통부 실거래 매매로 다시 팔린 후일담 사례와 세전 차익·보유기간 분포·표본 수를 조회합니다. | `place_name`, `sido_code`, `sigungu_code`, `dong_code`, `kind_bundle`, `sign`(`all`\|`plus`\|`minus`), `sort`(`recent`\|`gap`\|`fast`\|`award`), `page`(1~10), `limit`(1~20) |
 
@@ -151,7 +151,7 @@ curl -sS -X POST https://mcp.nakchalin.com/mcp/public \
 ```
 
 #### 2) `get_case_detail` — 사건 상세 · 권리·임차인 분석
-> 질문 예시: **"2025타경102931 물건 권리분석, 임차인, 최근 실거래랑 호가 정리해줘"**
+> 질문 예시: **"2025타경102931 물건 권리분석, 임차인, 최근 실거래랑 3대 실전 축 정리해줘"**
 
 ```json
 {
@@ -233,7 +233,7 @@ curl -sS -X POST https://mcp.nakchalin.com/mcp/public \
 
 ### Read-Only Tools (4)
 1. **`search_auctions`** — Search active Korean court auctions by region (`sido`/`sigungu`/`dong`/`place_code`), property type (`아파트`/`빌라`/`오피스텔`), KRW budget (`min_bid + confirmed tenant burden`), area, build year, failed rounds, rights filters, or case number. Returns AI price estimates, price gaps, schedule bands, and source links.
-2. **`get_case_detail`** — Retrieve full factual breakdown for a specific case (`lot_key` or `case_no`): appraisal, min bid, confirmed/uncertain tenant burden, AI price, recent MOLIT official sales, Naver asking range, rights & tenant opposing-power summary, round history, and Nakchalin's 3 practical axes (profitability, bidding context, exit liquidity). Personal names of debtors/owners/tenants and bid recommendations are excluded.
+2. **`get_case_detail`** — Retrieve full factual breakdown for a specific case (`lot_key` or `case_no`): appraisal, min bid, confirmed/uncertain tenant burden, AI price, recent MOLIT official sales, rights & tenant opposing-power summary, round history, and Nakchalin's 3 practical axes (profitability, bidding context, exit liquidity). Personal names of debtors/owners/tenants and bid recommendations are excluded.
 3. **`get_dong_market_stats`** — Query 1-year court award-ratio medians, solo-bid rates, typical failed rounds, post-auction resale lags, and 2-year MOLIT sale/jeonse/monthly-rent medians at dong, sigungu, sido, or national level with explicit `thin_sample` indicators.
 4. **`get_aftermath_resales`** — Inspect real post-auction resale transactions matched against MOLIT filings, showing award price, resale price, pre-tax gap, and holding duration.
 
